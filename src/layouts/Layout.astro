@@ -22,51 +22,63 @@ import '../styles/global.css'
 		<ClientRouter />
 		<SEO
 			title={title}
-			titleDefault="Erick Mireles | Web Designer & Developer"
+			titleDefault="Erick Mireles | Web Designer/Developer"
 			description={description}
 			openGraph={{
 				basic: {
-					title: 'Erick Mireles | Web Designer & Developer',
+					title: 'Erick Mireles | Web Designer/Developer',
 					type: 'website',
-					image: 'https://emrosas.vercel.app/og.png',
+					image: 'https://emrosas.vercel.app/og.jpg',
 					url: 'https://emrosas.vercel.app/'
 				}
 			}}
 		/>
 	</head>
-	<body class="font-body flex min-h-screen overscroll-none">
-		<div class="md:grid md:grid-cols-[1fr_3fr]">
-			<Sidebar />
-			<main class="z-0 mt-32 flex flex-col md:mt-16">
-				<slot />
-			</main>
+	<body class="h-screen w-screen">
+		<div
+			id="app"
+			aria-expanded="true"
+			class="sidebar-open:grid-cols-[calc(100%-144px)_1fr] md:sidebar-open:grid-cols-[25rem_1fr] group grid h-full grid-cols-[0_1fr] transition-all"
+		>
+			<div class="group-sidebar-open:opacity-100 opacity-0 transition">This is the sidebar</div>
+			<!-- <Sidebar /> -->
+			<div
+				class="bg-light-100 shadow-main relative z-30 grid grid-rows-[auto_1fr] overflow-clip rounded-l-4xl"
+			>
+				<menu class="bg-light-50 border-light-400 border-b px-8 py-6 shadow-md/5">
+					<button
+						id="toggleSidebar"
+						class="border-light-400 mr-8 w-20 cursor-pointer rounded-md border px-4 py-2 text-center"
+						>Close</button
+					>
+					This is the top menu
+				</menu>
+				<main class="relative">
+					<div class="absolute inset-0 overflow-scroll">
+						<slot />
+					</div>
+					<div
+						class="from-light-100 absolute inset-x-0 bottom-0 z-30 h-16 bg-gradient-to-t to-transparent opacity-75"
+					>
+					</div>
+				</main>
+			</div>
 		</div>
-		<style is:global>
-			@font-face {
-				font-family: 'Satoshi-Variable';
-				src:
-					url('/fonts/Satoshi-Variable.woff2') format('woff2'),
-					url('/fonts/Satoshi-Variable.woff') format('woff'),
-					url('/fonts/Satoshi-Variable.ttf') format('truetype');
-				font-weight: 300 900;
-				font-display: swap;
-				font-style: normal;
+		<script>
+			const app = document.getElementById('app')
+			const toggleSidebarButton = document.getElementById('toggleSidebar')
+
+			function toggleSidebar() {
+				if (app.getAttribute('aria-expanded') === 'true') {
+					app.setAttribute('aria-expanded', 'false')
+					toggleSidebarButton.innerText = 'Open'
+				} else {
+					app.setAttribute('aria-expanded', 'true')
+					toggleSidebarButton.innerText = 'Close'
+				}
 			}
-			:root {
-				/* Spacing variables */
-				--page-main: var(--page-desktop);
-				--page-double: calc(var(--page-main) * 2);
-				--page-desktop: 1rem;
-				--page-tablet: 1.25rem;
-				--page-mobile: 1rem;
-			}
-			.hide-scrollbar::-webkit-scrollbar {
-				display: none;
-			}
-			.hide-scrollbar {
-				-ms-overflow-style: none;
-				scrollbar-width: none;
-			}
-		</style>
+
+			toggleSidebarButton.addEventListener('click', toggleSidebar)
+		</script>
 	</body>
 </html>

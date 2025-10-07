@@ -1,30 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
 @import 'tailwindcss';
 
 @theme {
 	/* Color variables */
-	--color-dark: #0a0a0a;
-	--color-dark-2: #0f0f0f;
-	--color-brand: #ff8000;
-	--color-brand-2: #d64a04;
-	--color-light: #f0f0ff;
-	--color-light-2: #999;
-	--color-gradient-1: #fb8556;
-	--color-gradient-2: #932c00;
+	--color-light-50: #ffffff;
+	--color-light-100: #f7f7f7;
+	--color-light-200: #f2f2f2;
+	--color-light-300: #e6e6e6;
+	--color-light-400: #d9d9d9;
+	--color-light-500: #808080;
+	--color-light-600: #333333;
+	--color-light-700: #1a1a1a;
 
 	/* Font variables*/
-	--font-body: [ 'Satoshi-variable', 'sans-serif'];
-	--font-display: [ 'Neue-Regrade-Variable', 'sans-serif'];
-
-	--text-title: clamp(2.5rem, 1.3rem + 3vw, 4rem);
+	--font-sans: 'Inter Tight', sans-serif;
 
 	/* Spacing variables */
 	--spacing-page: clamp(1rem, 0.6rem + 1vw, 1.5rem);
 	--spacing-gutter: clamp(1rem, -0.6rem + 4vw, 3rem);
 	--spacing-double: calc(var(--spacing-page) * 2);
+
+	/* Shadow Variables */
+	--shadow-main: -4px 0 12px rgba(0, 0, 0, 0.1);
 }
 
 @custom-variant aria-current (&[aria-current="page"]);
+@custom-variant sidebar-open (&[aria-expanded="true"]);
 
 body {
-	@apply bg-dark text-light tracking-tight;
+	@apply bg-light-300 text-light-700 font-sans tracking-tight;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+.hide-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
 }

@@ -12,13 +12,18 @@
 	--color-light-600: #333333;
 	--color-light-700: #1a1a1a;
 
+	--color-banana-50: #fefaec;
+	--color-banana-100: #fff2cc;
+	--color-banana-200: #ffecb2;
+	--color-banana-300: #dfcf9f;
+
 	/* Font variables*/
 	--font-sans: 'Inter Tight', sans-serif;
 
 	/* Spacing variables */
-	--spacing-page: clamp(1rem, 0.6rem + 1vw, 1.5rem);
-	--spacing-gutter: clamp(1rem, -0.6rem + 4vw, 3rem);
-	--spacing-double: calc(var(--spacing-page) * 2);
+	--spacing-page: 2rem;
+	--spacing-page-alt: 1.5rem;
+	--spacing-gutter: 1rem;
 
 	/* Shadow Variables */
 	--shadow-main: -4px 0 12px rgba(0, 0, 0, 0.1);

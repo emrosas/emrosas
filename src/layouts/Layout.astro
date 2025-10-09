@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions'
 import { SEO } from 'astro-seo'
-// import Sidebar from '../components/Sidebar.astro'
+import Sidebar from '../components/Sidebar.astro'
 interface Props {
 	title: string
 	description: string
@@ -40,8 +40,8 @@ import '../styles/global.css'
 			aria-expanded="true"
 			class="sidebar-open:grid-cols-[calc(100%-144px)_1fr] md:sidebar-open:grid-cols-[25rem_1fr] group grid h-full grid-cols-[0_1fr] transition-all"
 		>
-			<div class="group-sidebar-open:opacity-100 opacity-0 transition">This is the sidebar</div>
-			<!-- <Sidebar /> -->
+			<!-- <div class="group-sidebar-open:opacity-100 opacity-0 transition">This is the sidebar</div> -->
+			<Sidebar />
 			<div
 				class="bg-light-100 shadow-main relative z-30 grid grid-rows-[auto_1fr] overflow-clip rounded-l-4xl"
 			>
@@ -58,7 +58,7 @@ import '../styles/global.css'
 						<slot />
 					</div>
 					<div
-						class="from-light-100 absolute inset-x-0 bottom-0 z-30 h-16 bg-gradient-to-t to-transparent opacity-75"
+						class="from-light-100 pointer-events-none absolute inset-x-0 bottom-0 z-30 h-16 bg-gradient-to-t to-transparent opacity-75"
 					>
 					</div>
 				</main>

@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+
+interface Props extends CollectionEntry<'projects'> {}
+
+const { id, data } = Astro.props
+const { name, description, image, tech } = data
+---
+
+<li
+	id={id}
+	class="border-light-400 hover:bg-light-50 group-hover/projects:bg-light-200 relative cursor-pointer list-none border-b bg-transparent px-12 py-8 pb-8 transition group-hover/projects:opacity-80 hover:opacity-100"
+>
+	<div class="flex items-center gap-8">
+		<Image width={320} height={180} src={image.src} alt={image.alt} class="rounded-lg" />
+		<div class="flex flex-col gap-2">
+			<a href="/">
+				<h2 class="text-3xl font-medium">{name}</h2>
+				<span aria-hidden="true" class="absolute inset-0 z-10"></span>
+			</a>
+			<p class="text-light-500 line-clamp-3 max-w-prose font-light">{description}</p>
+			<ul class="mt-4 flex flex-wrap gap-2">
+				{
+					tech.map((tech) => (
+						<li class="inset-shadow-small bg-light-100 shadow-ma border-light-200 rounded-sm border px-3 py-1 font-medium">
+							{tech}
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</li>

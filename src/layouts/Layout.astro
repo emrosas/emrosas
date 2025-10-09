@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions'
 import { SEO } from 'astro-seo'
-import Sidebar from '../components/Sidebar.astro'
+// import Sidebar from '../components/Sidebar.astro'
 interface Props {
 	title: string
 	description: string
@@ -65,20 +65,20 @@ import '../styles/global.css'
 			</div>
 		</div>
 		<script>
-			const app = document.getElementById('app')
-			const toggleSidebarButton = document.getElementById('toggleSidebar')
+			const app = document.getElementById('app') as HTMLElement
+			const toggleSidebarButton = document.getElementById('toggleSidebar') as HTMLButtonElement
 
 			function toggleSidebar() {
-				if (app.getAttribute('aria-expanded') === 'true') {
-					app.setAttribute('aria-expanded', 'false')
+				if (app?.getAttribute('aria-expanded') === 'true') {
+					app?.setAttribute('aria-expanded', 'false')
 					toggleSidebarButton.innerText = 'Open'
 				} else {
-					app.setAttribute('aria-expanded', 'true')
+					app?.setAttribute('aria-expanded', 'true')
 					toggleSidebarButton.innerText = 'Close'
 				}
 			}
 
-			toggleSidebarButton.addEventListener('click', toggleSidebar)
+			toggleSidebarButton?.addEventListener('click', toggleSidebar)
 		</script>
 	</body>
 </html>

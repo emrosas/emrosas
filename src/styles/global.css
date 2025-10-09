@@ -22,6 +22,8 @@
 
 	/* Shadow Variables */
 	--shadow-main: -4px 0 12px rgba(0, 0, 0, 0.1);
+	--inset-shadow-small:
+		inset 0 -1px 1px rgba(0, 0, 0, 0.15), inset 0 2px 1px rgba(255, 255, 255, 0.5);
 }
 
 @custom-variant aria-current (&[aria-current="page"]);

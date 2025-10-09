@@ -1,17 +1,12 @@
 ---
 // // Component imports
 import Layout from '../layouts/Layout.astro'
-// import ProjectCard from '../components/ProjectCard.astro'
-// import { Image } from 'astro:assets'
-// import { Icon } from 'astro-icon/components'
+import Project from '../components/Project.astro'
 
 // // Content Collection Imports
-// import { getCollection, type CollectionEntry } from 'astro:content'
-// const projects = await getCollection('projects', ({ data }) => !data.draft)
-// const sortedProjects = projects.sort(
-// 	(a: CollectionEntry<'projects'>, b: CollectionEntry<'projects'>) =>
-// 		a.data.sortOrder - b.data.sortOrder
-// )
+import { getCollection } from 'astro:content'
+const projects = await getCollection('projects', ({ data }) => !data.draft)
+const sortedProjects = projects.sort((a, b) => a.data.sortOrder - b.data.sortOrder)
 
 // // Asset imports
 // import me from '../assets/me.png'
@@ -21,8 +16,9 @@ import Layout from '../layouts/Layout.astro'
 	title="Erick Mireles | Web Designer/Developer"
 	description="A proactive and self-motivated web designer and developer with over four years of experience. Specializing in design, development, and animation. I transform ideas into engaging, user-friendly experiences that address real-world challenges."
 >
-	<div class="p-8">
-		<h1 class="text-4xl font-medium">Hello There!</h1>
-		<p>This is the main layout</p>
+	<div class="pb-12">
+		<ul class="group/projects flex flex-col">
+			{sortedProjects.map((project) => <Project {...project} />)}
+		</ul>
 	</div>
 </Layout>

@@ -6,10 +6,15 @@ import Github from '../icons/github.svg'
 import Linkedin from '../icons/linkedin.svg'
 import Mail from '../icons/mail.svg'
 
+import LightIcon from '../icons/light.svg'
+import DarkIcon from '../icons/dark.svg'
+
 import { skills } from '../lib/skills.js'
 ---
 
-<aside class="px-page py-page-alt flex flex-col gap-4">
+<aside
+	class="px-page py-page-alt group-sidebar-open:opacity-100 group-sidebar-open:duration-300 group-sidebar-open:delay-200 absolute inset-0 flex min-w-80 flex-col gap-4 opacity-0 transition duration-200"
+>
 	<!-- About Modal -->
 	<div
 		class="bg-light-200 border-light-400 hover:border-light-500/50 rounded-2xl border p-5 transition"
@@ -33,15 +38,18 @@ import { skills } from '../lib/skills.js'
 		class="bg-light-200 border-light-400 hover:border-light-500/50 flex flex-col items-start rounded-2xl border p-5 transition"
 	>
 		<h4 class="bg-light-600 text-light-100 mb-6 rounded-sm px-2 py-1">Skills</h4>
-		<ul class="flex flex-wrap items-center gap-2">
+		<fieldset class="flex flex-wrap items-center gap-2">
 			{
 				skills.map((skill) => (
-					<li class="inset-shadow-small bg-light-100 shadow-ma rounded-sm px-3 py-1 shadow-xs">
-						{skill}
-					</li>
+					<label class="transition hover:-translate-y-0.5">
+						<input type="checkbox" class="peer sr-only" />
+						<span class="inset-shadow-small peer-checked:bg-banana-100 peer-checked:hover:bg-banana-200 bg-light-100 shadow-ma hover:bg-light-50 cursor-pointer rounded-sm px-3 py-1 shadow-xs transition hover:shadow-sm">
+							{skill}
+						</span>
+					</label>
 				))
 			}
-		</ul>
+		</fieldset>
 	</div>
 
 	<!-- Information Modal -->
@@ -91,7 +99,19 @@ import { skills } from '../lib/skills.js'
 			</li>
 		</ul>
 	</div>
-	<div class="mt-auto grow"></div>
+	<div class="bg-light-400 mt-auto rounded-2xl p-[6px]">
+		<div class="relative grid grid-cols-2">
+			<button class="relative z-10 flex items-center justify-center gap-2 p-2"
+				><LightIcon width={20} height={20} /> Light</button
+			>
+			<button
+				class="relative z-10 flex cursor-not-allowed items-center justify-center gap-2 p-2 opacity-50"
+				><DarkIcon width={20} height={20} /> Dark</button
+			>
+			<div aria-hidden="true" class="bg-light-50 inset-y0 absolute left-0 h-full w-1/2 rounded-xl">
+			</div>
+		</div>
+	</div>
 </aside>
 
 <!-- <script>

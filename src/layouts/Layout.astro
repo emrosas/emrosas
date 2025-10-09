@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions'
 import { SEO } from 'astro-seo'
 import Sidebar from '../components/Sidebar.astro'
+import Topbar from '../components/Topbar.astro'
 interface Props {
 	title: string
 	description: string
@@ -38,21 +39,16 @@ import '../styles/global.css'
 		<div
 			id="app"
 			aria-expanded="true"
-			class="sidebar-open:grid-cols-[calc(100%-144px)_1fr] md:sidebar-open:grid-cols-[25rem_1fr] group grid h-full grid-cols-[0_1fr] transition-all"
+			class="sidebar-open:grid-cols-[calc(100%-144px)_1fr] md:sidebar-open:grid-cols-[25rem_1fr] group sidebar-open:delay-0 grid h-full grid-cols-[0_1fr] transition-all delay-75 duration-300"
 		>
 			<!-- <div class="group-sidebar-open:opacity-100 opacity-0 transition">This is the sidebar</div> -->
-			<Sidebar />
+			<div class="relative h-screen overflow-y-clip">
+				<Sidebar />
+			</div>
 			<div
 				class="bg-light-100 shadow-main relative z-30 grid grid-rows-[auto_1fr] overflow-clip rounded-l-4xl"
 			>
-				<menu class="bg-light-50 border-light-400 border-b px-8 py-6 shadow-md/5">
-					<button
-						id="toggleSidebar"
-						class="border-light-400 mr-8 w-20 cursor-pointer rounded-md border px-4 py-2 text-center"
-						>Close</button
-					>
-					This is the top menu
-				</menu>
+				<Topbar />
 				<main class="relative">
 					<div class="absolute inset-0 overflow-scroll">
 						<slot />
@@ -71,10 +67,10 @@ import '../styles/global.css'
 			function toggleSidebar() {
 				if (app?.getAttribute('aria-expanded') === 'true') {
 					app?.setAttribute('aria-expanded', 'false')
-					toggleSidebarButton.innerText = 'Open'
+					toggleSidebarButton.querySelector('svg')?.classList.toggle('rotate-180')
 				} else {
 					app?.setAttribute('aria-expanded', 'true')
-					toggleSidebarButton.innerText = 'Close'
+					toggleSidebarButton.querySelector('svg')?.classList.toggle('rotate-180')
 				}
 			}
 
